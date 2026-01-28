@@ -1,0 +1,29 @@
+{
+  "name": "Simple Video Speed Setter",
+  "version": "1.0",
+  "manifest_version": 3,
+  "description": "Sets the playback speed of all videos to 2x.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "icons": {
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["inject.js"],
+      "all_frames": true,
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["jujutsu.srt", "closed-caption.vtt"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
